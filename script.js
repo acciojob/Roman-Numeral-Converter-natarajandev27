@@ -10,6 +10,21 @@ function convertToRoman(num) {
     };
 
   //your code here
+	while(num !==0) {
+	let count = 0;
+	let result = "";
+	let objLength = Object.keys(obj).length-1;
+	for(let i=0; i<=objLength; i++) {	
+		count = Math.floor(num / obj[i][1]);
+		if(count > 0) {
+			num = Math.floor(num % obj[i][1]);
+			for(let j=0; j<=count-1; j++) {
+				result += obj[i][0]
+			}			
+		}
+	}
+	return result;
+  }
 
 }
 // You can test your code by running the above function and printing it to console by pressing the run button at the top. To run it with input 36, uncomment the following line
