@@ -1,6 +1,15 @@
 function convertToRoman(num) {
   	const obj = {
       0:['M',1000],
+      2:['D', 500],
+      4:['C', 100],	   
+      6:['L', 50],
+      8:['X', 10],
+      10:['V', 5],
+      12:['I', 1]
+    };
+	const newObj = {
+      0:['M',1000],
 	  1:['CM', 900], 
       2:['D', 500],
 	  3:['CD', 400],
@@ -14,18 +23,17 @@ function convertToRoman(num) {
 	  11:['IV', 4], 
       12:['I', 1]
     };
-
   //your code here
 	while(num !==0) {
 	let count = 0;
 	let result = "";
-	let objLength = Object.keys(obj).length-1;
+	let objLength = Object.keys(newObj).length-1;
 	for(let i=0; i<=objLength; i++) {	
-		count = Math.floor(num / obj[i][1]);
+		count = Math.floor(num / newObj[i][1]);
 		if(count > 0) {
-			num = Math.floor(num % obj[i][1]);
+			num = Math.floor(num % newObj[i][1]);
 			for(let j=0; j<=count-1; j++) {
-				result += obj[i][0]
+				result += newObj[i][0]
 			}			
 		}
 	}
